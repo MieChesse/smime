@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S/MIME Secure | Landing page bán chứng thư số email</title>
+  <meta name="description" content="Landing page HTML giới thiệu và bán chứng thư số email S/MIME với phong cách hiện đại, màu cam chủ đạo và font Inter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #091221;
+      --bg-2: #10213f;
+      --text: #091221;
+      --muted: #5d6878;
+      --line: rgba(9, 18, 33, 0.09);
+      --card: #ffffff;
+      --soft: #fff4ed;
+      --primary: #fa540a;
+      --primary-2: #c03a00;
+      --blue: #176bfb;
+      --green: #59a835;
+      --shadow: 0 22px 54px rgba(9, 18, 33, 0.12);
+      --radius: 28px;
+      --container: min(1160px, calc(100vw - 32px));
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(250, 84, 10, 0.12), transparent 24%),
+        linear-gradient(180deg, #fffdfb 0%, #fff7f2 100%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { width: var(--container); margin: 0 auto; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(16px);
+      background: rgba(9, 18, 33, 0.8);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav {
+      width: var(--container);
+      margin: 0 auto;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #fff;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), #ff8f57);
+      box-shadow: 0 18px 30px rgba(250, 84, 10, 0.25);
+    }
+
+    .brand-copy strong { display: block; font-size: 16px; }
+    .brand-copy span { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.66); }
+    .nav-links, .nav-actions { display: flex; align-items: center; gap: 22px; }
+    .nav-links a { color: rgba(255, 255, 255, 0.78); font-weight: 600; font-size: 14px; }
+    .nav-links a:hover { color: #fff; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 16px;
+      font-weight: 700;
+      font-size: 15px;
+      border: 1px solid transparent;
+      transition: transform 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #ff7a37);
+      box-shadow: 0 18px 38px rgba(250, 84, 10, 0.22);
+    }
+    .btn-outline { color: #fff; border-color: rgba(255, 255, 255, 0.18); background: rgba(255, 255, 255, 0.06); }
+    .btn-light { color: var(--text); background: #fff; border-color: var(--line); }
+
+    .hero {
+      color: #fff;
+      padding: 42px 0 88px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(250, 84, 10, 0.32), transparent 22%),
+        radial-gradient(circle at 82% 18%, rgba(23, 107, 251, 0.24), transparent 24%),
+        linear-gradient(145deg, var(--bg) 0%, var(--bg-2) 48%, var(--bg) 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow-light {
+      background: var(--soft);
+      border: 1px solid rgba(250, 84, 10, 0.14);
+      color: var(--primary-2);
+    }
+
+    .hero h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(2.7rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 58ch;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 17px;
+      line-height: 1.75;
+    }
+
+    .hero-actions, .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-actions { margin: 30px 0 24px; }
+
+    .hero-chips span {
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .preview {
+      position: relative;
+      padding: 24px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 30px 70px rgba(4, 9, 18, 0.35);
+    }
+
+    .mail {
+      background: rgba(7, 12, 24, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      padding: 22px;
+    }
+
+    .mail-top, .mail-head, .mail-stats { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dots { display: flex; gap: 8px; }
+    .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; background: rgba(255, 255, 255, 0.22); }
+    .verified { padding: 8px 12px; border-radius: 999px; background: rgba(89, 168, 53, 0.16); color: #b8ef9b; font-size: 12px; font-weight: 700; }
+
+    .mail-card {
+      margin: 18px 0 14px;
+      padding: 20px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .mail-head strong, .mini strong { display: block; }
+    .mail-head span, .mini p, .stat span { color: rgba(255, 255, 255, 0.58); font-size: 12px; }
+    .shield {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), #ff9b67);
+      box-shadow: 0 16px 28px rgba(250, 84, 10, 0.18);
+      font-size: 23px;
+    }
+
+    .lines { display: grid; gap: 10px; }
+    .lines span { height: 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+    .lines span:nth-child(1) { width: 92%; }
+    .lines span:nth-child(2) { width: 80%; }
+    .lines span:nth-child(3) { width: 68%; }
+
+    .mail-stats { gap: 10px; }
+    .stat {
+      flex: 1;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .stat strong { display: block; margin-bottom: 5px; font-size: 20px; }
+
+    .mini {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      width: min(280px, 78%);
+      padding: 18px;
+      border-radius: 24px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .mini .tag {
+      display: inline-flex;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-2);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .mini strong { font-size: 17px; line-height: 1.25; margin-bottom: 8px; }
+    .mini p { margin: 0 0 14px; color: var(--muted); line-height: 1.6; font-size: 13px; }
+    .mini-price { display: flex; align-items: baseline; gap: 8px; color: var(--primary); font-weight: 800; }
+    .mini-price span { font-size: 34px; line-height: 1; }
+    .mini-price small { color: var(--muted); font-size: 13px; }
+
+    .summary {
+      margin-top: -34px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .summary-box {
+      width: var(--container);
+      margin: 0 auto;
+      padding: 24px 28px;
+      border-radius: 30px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .summary-copy strong { display: block; font-size: 18px; margin-bottom: 6px; }
+    .summary-copy p { margin: 0; color: var(--muted); line-height: 1.7; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .stats-grid article {
+      padding: 16px;
+      border-radius: 20px;
+      background: #f7f7f8;
+      text-align: center;
+    }
+
+    .stats-grid strong { display: block; color: var(--primary); font-size: 24px; margin-bottom: 5px; }
+    .stats-grid span { display: block; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+    .section { padding: 92px 0; }
+    .section.alt {
+      background:
+        radial-gradient(circle at 20% 18%, rgba(250, 84, 10, 0.08), transparent 22%),
+        linear-gradient(180deg, #fff 0%, #fff9f4 100%);
+    }
+
+    .head { max-width: 760px; margin-bottom: 40px; }
+    .head h2 {
+      margin: 18px 0 14px;
+      font-size: clamp(2rem, 4vw, 3.3rem);
+      line-height: 1;
+      letter-spacing: -0.05em;
+    }
+
+    .head p { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+
+    .grid-3, .pricing, .steps, .reviews {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card, .plan, .step, .review, .faq-side, details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 16px 34px rgba(9, 18, 33, 0.06);
+    }
+
+    .card {
+      padding: 28px;
+      background: linear-gradient(180deg, #fff 0%, #fff8f3 100%);
+    }
+
+    .icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: var(--soft);
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .card h3, .step h3 { margin: 0 0 10px; font-size: 24px; line-height: 1.08; letter-spacing: -0.03em; }
+    .card p, .step p, .review p, details p { margin: 0; color: var(--muted); line-height: 1.75; }
+
+    .plan {
+      position: relative;
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan.featured {
+      transform: translateY(-8px);
+      border-color: rgba(250, 84, 10, 0.24);
+      box-shadow: 0 26px 58px rgba(250, 84, 10, 0.14);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-2);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.float { position: absolute; top: 18px; right: 18px; }
+    .plan h3 { margin: 14px 0 10px; font-size: 21px; line-height: 1.18; letter-spacing: -0.03em; }
+    .plan p { margin: 0 0 22px; color: var(--muted); line-height: 1.75; min-height: 116px; }
+    .price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 22px; color: var(--primary); }
+    .price strong { font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1; letter-spacing: -0.05em; }
+    .price span { color: var(--muted); font-size: 14px; font-weight: 700; }
+
+    .plan ul { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 12px; }
+    .plan li { display: flex; gap: 12px; line-height: 1.7; }
+    .plan li::before { content: "●"; color: var(--green); font-size: 12px; transform: translateY(6px); }
+    .plan .btn { width: 100%; margin-top: auto; }
+
+    .compare {
+      margin-top: 26px;
+      overflow: hidden;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #fff;
+      box-shadow: 0 16px 34px rgba(9, 18, 33, 0.06);
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 18px 22px; text-align: left; border-bottom: 1px solid var(--line); font-size: 15px; }
+    th { font-size: 14px; color: var(--muted); background: #fcfcfc; }
+    th:first-child, td:first-child { width: 58%; }
+    th:not(:first-child), td:not(:first-child) { text-align: center; white-space: nowrap; }
+    .yes { color: var(--green); font-weight: 800; }
+    .mix { color: var(--blue); font-weight: 800; }
+
+    .step { padding: 28px 24px; }
+    .step-number {
+      width: 50px;
+      height: 50px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border-radius: 16px;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 20px;
+    }
+
+    .review { padding: 30px; }
+    .stars { color: var(--primary); font-size: 14px; letter-spacing: 0.1em; margin-bottom: 18px; }
+    .review p { color: var(--text); margin-bottom: 22px; }
+    .review strong { display: block; margin-bottom: 4px; }
+    .review span { color: var(--muted); font-size: 14px; }
+
+    .faq-wrap {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .faq-side {
+      padding: 32px;
+      background: linear-gradient(180deg, #fff 0%, #fff5ef 100%);
+      border-color: rgba(250, 84, 10, 0.12);
+    }
+
+    .faq-side h3 {
+      margin: 18px 0 14px;
+      font-size: 32px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+
+    .faq-side p { margin: 0 0 24px; color: var(--muted); line-height: 1.75; }
+    .faq-list { display: grid; gap: 14px; }
+    details { padding: 0 22px; }
+    summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 800;
+      font-size: 17px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--primary); font-size: 24px; line-height: 1; }
+    details[open] summary::after { content: "−"; }
+    details p { padding: 0 0 22px; }
+
+    .cta {
+      padding-top: 0;
+    }
+
+    .cta-box {
+      padding: 42px;
+      border-radius: 36px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 24px;
+      background:
+        radial-gradient(circle at 12% 24%, rgba(250, 84, 10, 0.24), transparent 22%),
+        radial-gradient(circle at 90% 20%, rgba(23, 107, 251, 0.2), transparent 20%),
+        linear-gradient(140deg, var(--bg) 0%, var(--bg-2) 100%);
+      box-shadow: 0 28px 70px rgba(9, 18, 33, 0.22);
+    }
+
+    .cta-box h2 {
+      margin: 18px 0 14px;
+      font-size: clamp(2.1rem, 3.7vw, 3.4rem);
+      line-height: 0.98;
+      letter-spacing: -0.05em;
+      max-width: 12ch;
+    }
+
+    .cta-box p { margin: 0; color: rgba(255, 255, 255, 0.74); line-height: 1.8; max-width: 56ch; }
+
+    .form {
+      padding: 24px;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(16px);
+    }
+
+    .form h3 { margin: 0 0 10px; font-size: 24px; }
+    .form p { margin: 0 0 18px; color: rgba(255, 255, 255, 0.72); font-size: 14px; line-height: 1.7; }
+    .form-grid { display: grid; gap: 12px; }
+
+    .field {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 16px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font: inherit;
+      outline: none;
+    }
+
+    textarea.field {
+      min-height: 110px;
+      padding: 14px 16px;
+      resize: vertical;
+    }
+
+    .field::placeholder { color: rgba(255, 255, 255, 0.54); }
+    .note { margin-top: 12px; color: rgba(255, 255, 255, 0.58); font-size: 12px; line-height: 1.6; }
+
+    footer { padding: 28px 0 48px; }
+    .foot {
+      width: var(--container);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .foot-links { display: flex; flex-wrap: wrap; gap: 16px; }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: rise 700ms ease forwards;
+    }
+
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+
+    @keyframes rise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .summary-box, .faq-wrap, .cta-box { grid-template-columns: 1fr; }
+      .grid-3, .pricing, .steps, .reviews { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 780px) {
+      .topbar { position: static; }
+      .nav { padding: 16px 0; }
+      .nav-actions .btn-outline { display: none; }
+      .hero { padding-top: 24px; }
+      .hero h1 { max-width: none; }
+      .mail-stats, .stats-grid, .grid-3, .pricing, .steps, .reviews { grid-template-columns: 1fr; display: grid; }
+      .mini { position: static; width: 100%; margin-top: 16px; }
+      .section { padding: 76px 0; }
+      .compare { overflow-x: auto; }
+      .cta-box { padding: 30px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">S</span>
+        <span class="brand-copy">
+          <strong>SMIME Secure</strong>
+          <span>Email certificate for business</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#quy-trinh">Quy trình</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#bang-gia">Xem gói</a>
+        <a class="btn btn-primary" href="#lien-he">Nhận tư vấn</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow fade">Chứng thư số Email S/MIME</span>
+          <h1 class="fade delay-1">Bảo vệ email doanh nghiệp khỏi giả mạo và rò rỉ dữ liệu.</h1>
+          <p class="fade delay-2">
+            Ký số email, xác thực người gửi và mã hóa nội dung để khách hàng, đối tác và đội ngũ nội bộ
+            nhận được đúng email chính chủ. Phù hợp cho doanh nghiệp cần trao đổi thông tin quan trọng qua email.
+          </p>
+
+          <div class="hero-actions fade delay-3">
+            <a class="btn btn-primary" href="#lien-he">Đăng ký tư vấn</a>
+            <a class="btn btn-outline" href="#bang-gia">Xem bảng giá</a>
+          </div>
+
+          <div class="hero-chips fade delay-3">
+            <span>Mã hóa email và file đính kèm</span>
+            <span>Ký số email chuyên nghiệp</span>
+            <span>Hỗ trợ Outlook, Apple Mail, Thunderbird</span>
+          </div>
+        </div>
+
+        <div class="preview fade delay-2">
+          <div class="mail">
+            <div class="mail-top">
+              <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="verified">Verified by S/MIME</span>
+            </div>
+
+            <div class="mail-card">
+              <div class="mail-head">
+                <div>
+                  <strong>ceo@yourcompany.vn</strong>
+                  <span>Đã xác thực danh tính người gửi</span>
+                </div>
+                <div class="shield" aria-hidden="true">🛡</div>
+              </div>
+
+              <div class="lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            </div>
+
+            <div class="mail-stats">
+              <div class="stat">
+                <strong>256-bit</strong>
+                <span>Mã hóa mạnh cho email và tệp đính kèm</span>
+              </div>
+              <div class="stat">
+                <strong>1-2 ngày</strong>
+                <span>Kích hoạt nhanh sau khi xác thực hoàn tất</span>
+              </div>
+              <div class="stat">
+                <strong>24/7</strong>
+                <span>Hỗ trợ cài đặt và gia hạn</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <span class="tag">Gói khởi điểm</span>
+            <strong>SMIME MAILBOX VALIDATION MULTIPURPOSE (MVM)</strong>
+            <p>Chứng thư S/MIME dùng cho ký số, mã hóa email và xác thực người gửi với đơn giá theo bảng hiện tại.</p>
+            <div class="mini-price">
+              <span>148,000</span>
+              <small>/ 1 năm</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="summary">
+      <div class="summary-box">
+        <div class="summary-copy">
+          <strong>Tạo độ tin cậy ngay trong hộp thư đến của khách hàng</strong>
+          <p>
+            Khi email mang chữ ký S/MIME hợp lệ, người nhận dễ nhận biết email chính chủ hơn, giảm rủi ro
+            mạo danh và tăng độ chuyên nghiệp cho toàn bộ quá trình giao tiếp qua email.
+          </p>
+        </div>
+
+        <div class="stats-grid">
+          <article><strong>98%</strong><span>Tăng độ tin cậy cho email giao dịch</span></article>
+          <article><strong>256</strong><span>Bit mã hóa cho nội dung nhạy cảm</span></article>
+          <article><strong>3 bước</strong><span>Quy trình triển khai rõ ràng</span></article>
+          <article><strong>24/7</strong><span>Hỗ trợ kỹ thuật khi cần</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tong-quan" class="section">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow eyebrow-light">S/MIME là gì?</span>
+          <h2>Không chỉ bảo mật email, mà còn bảo vệ uy tín thương hiệu trong từng lần gửi.</h2>
+          <p>
+            S/MIME là chuẩn bảo mật email giúp ký số để xác thực người gửi và mã hóa để chỉ người nhận hợp lệ mới đọc được nội dung.
+            Đây là lớp bảo vệ phù hợp cho email báo giá, hợp đồng, hồ sơ khách hàng, tài liệu nội bộ và các giao dịch có giá trị cao.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon">✦</div>
+            <h3>Chống giả mạo email</h3>
+            <p>Người nhận có thể thấy email được ký số hợp lệ, từ đó giảm nguy cơ tin nhầm email mạo danh lãnh đạo, sales hay kế toán.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">✉</div>
+            <h3>Mã hóa nội dung quan trọng</h3>
+            <p>Hợp đồng, báo giá, file tài chính, dữ liệu khách hàng và tệp đính kèm được bảo vệ tốt hơn trong quá trình gửi nhận.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">✓</div>
+            <h3>Tăng độ tin cậy thương hiệu</h3>
+            <p>Mỗi email gửi đi đều thể hiện tính chính thống, chuyên nghiệp và tạo cảm giác yên tâm hơn cho khách hàng và đối tác.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⚙</div>
+            <h3>Tương thích phổ biến</h3>
+            <p>Dùng được với nhiều ứng dụng email doanh nghiệp quen thuộc như Outlook, Apple Mail và Thunderbird.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">▣</div>
+            <h3>Triển khai linh hoạt</h3>
+            <p>Có thể bắt đầu từ vài hộp thư quan trọng như CEO, sales, kế toán rồi mở rộng dần theo nhu cầu thực tế.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon">⏱</div>
+            <h3>Có hỗ trợ onboarding</h3>
+            <p>Đội ngũ kỹ thuật đồng hành từ bước chọn gói, xác thực, cài đặt đến kiểm tra hoạt động để doanh nghiệp triển khai nhanh hơn.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="bang-gia" class="section alt">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow eyebrow-light">Bảng giá sản phẩm</span>
+          <h2>Bảng giá chứng thư số email S/MIME theo danh mục sản phẩm bạn cung cấp.</h2>
+          <p>
+            Mình đã cập nhật lại phần pricing theo đúng 3 sản phẩm trong bảng giá, đồng thời hiển thị rõ đơn giá 1 năm và 2 năm để khách hàng dễ đối chiếu.
+          </p>
+        </div>
+
+        <div class="pricing">
+          <article class="plan">
+            <span class="badge">Mailbox Validation</span>
+            <h3>SMIME MAILBOX VALIDATION MULTIPURPOSE (MVM)</h3>
+            <p>Sản phẩm S/MIME theo chuẩn Mailbox Validation Multipurpose, phù hợp cho nhu cầu ký số, mã hóa email và xác thực người gửi.</p>
+            <div class="price">
+              <strong>148,000</strong>
+              <span>/ 1 năm</span>
+            </div>
+            <ul>
+              <li>Đơn giá 2 năm: 281,200</li>
+              <li>Ký số email và xác thực người gửi</li>
+              <li>Mã hóa nội dung email</li>
+              <li>Phù hợp triển khai cho mailbox cá nhân hoặc phòng ban</li>
+              <li>Hỗ trợ tư vấn cài đặt và sử dụng</li>
+            </ul>
+            <a class="btn btn-light" href="#lien-he">Đăng ký ngay</a>
+          </article>
+
+          <article class="plan featured">
+            <span class="badge float">Giá hiện hành</span>
+            <span class="badge">Mailbox Validation</span>
+            <h3>SMIME MAILBOX VALIDATION STRICT (MVS)</h3>
+            <p>Sản phẩm S/MIME theo chuẩn Mailbox Validation Strict, phù hợp các email giao dịch cần lớp xác thực mailbox chặt chẽ hơn.</p>
+            <div class="price">
+              <strong>148,000</strong>
+              <span>/ 1 năm</span>
+            </div>
+            <ul>
+              <li>Đơn giá 2 năm: 281,200</li>
+              <li>Ký số email và xác thực mailbox</li>
+              <li>Mã hóa nội dung email</li>
+              <li>Phù hợp cho email giao dịch cần kiểm soát chặt hơn</li>
+              <li>Hỗ trợ tư vấn cài đặt và sử dụng</li>
+            </ul>
+            <a class="btn btn-primary" href="#lien-he">Đăng ký ngay</a>
+          </article>
+
+          <article class="plan">
+            <span class="badge">Organization Validation</span>
+            <h3>SMIME ORGANIZATION VALIDATION MULTIPURPOSE (OVM)</h3>
+            <p>Sản phẩm S/MIME theo chuẩn Organization Validation Multipurpose, phù hợp doanh nghiệp cần tăng độ tin cậy khi gửi email cho khách hàng và đối tác.</p>
+            <div class="price">
+              <strong>148,000</strong>
+              <span>/ 1 năm</span>
+            </div>
+            <ul>
+              <li>Đơn giá 2 năm: 281,200</li>
+              <li>Ký số email và xác thực theo tổ chức</li>
+              <li>Mã hóa nội dung email</li>
+              <li>Phù hợp email giao tiếp với khách hàng, đối tác</li>
+              <li>Hỗ trợ tư vấn cài đặt và sử dụng</li>
+            </ul>
+            <a class="btn btn-light" href="#lien-he">Đăng ký ngay</a>
+          </article>
+        </div>
+
+        <div class="compare">
+          <table>
+            <thead>
+              <tr>
+                <th>Tên sản phẩm</th>
+                <th>Đơn giá 1 năm</th>
+                <th>Đơn giá 2 năm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>SMIME MAILBOX VALIDATION MULTIPURPOSE (MVM)</td>
+                <td>148,000</td>
+                <td>281,200</td>
+              </tr>
+              <tr>
+                <td>SMIME MAILBOX VALIDATION STRICT (MVS)</td>
+                <td>148,000</td>
+                <td>281,200</td>
+              </tr>
+              <tr>
+                <td>SMIME ORGANIZATION VALIDATION MULTIPURPOSE (OVM)</td>
+                <td>148,000</td>
+                <td>281,200</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="quy-trinh" class="section">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow eyebrow-light">Quy trình triển khai</span>
+          <h2>Triển khai gọn, rõ từng bước, kể cả khi doanh nghiệp chưa dùng S/MIME bao giờ.</h2>
+          <p>
+            Phần này giúp landing page dễ chốt hơn vì người mua hiểu là sẽ có người đồng hành xuyên suốt, chứ không phải tự mày mò từ đầu.
+          </p>
+        </div>
+
+        <div class="steps">
+          <article class="step">
+            <div class="step-number">1</div>
+            <h3>Tư vấn nhu cầu</h3>
+            <p>Xác định số lượng email, vị trí cần ưu tiên và loại chứng thư phù hợp với mô hình doanh nghiệp.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">2</div>
+            <h3>Xác thực hồ sơ</h3>
+            <p>Thu thập thông tin cần thiết để cấp phát chứng thư theo cá nhân hoặc theo tổ chức.</p>
+          </article>
+
+          <article class="step">
+            <div class="step-number">3</div>
+            <h3>Cài đặt và kiểm tra</h3>
+            <p>Hỗ trợ import chứng thư, cấu hình ứng dụng email và gửi thử để kiểm tra hoạt động ổn định.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt">
+      <div class="container">
+        <div class="head">
+          <span class="eyebrow eyebrow-light">Đánh giá khách hàng</span>
+          <h2>Những câu chuyện mà một landing page bán S/MIME nên thể hiện để tăng chuyển đổi.</h2>
+          <p>Hiện mình để sẵn testimonial mẫu theo đúng ngữ cảnh sản phẩm, sau này bạn có thể thay bằng review thực tế hoặc case study thật.</p>
+        </div>
+
+        <div class="reviews">
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Sau khi triển khai S/MIME cho sales và kế toán, khách hàng phản hồi tích cực hơn vì email nhìn chuyên nghiệp và đáng tin hơn hẳn.”</p>
+            <strong>Nguyễn Trọng Minh</strong>
+            <span>Giám đốc vận hành, doanh nghiệp B2B</span>
+          </article>
+
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Chúng tôi không rành kỹ thuật nhưng vẫn triển khai khá mượt nhờ có hỗ trợ onboarding và kiểm tra cấu hình từng tài khoản.”</p>
+            <strong>Trần Hồng Nhung</strong>
+            <span>Phòng nhân sự, doanh nghiệp dịch vụ</span>
+          </article>
+
+          <article class="review">
+            <div class="stars">★★★★★</div>
+            <p>“Điều đáng giá nhất là sự yên tâm khi gửi hợp đồng và dữ liệu quan trọng cho đối tác. Email có xác thực giúp trao đổi trơn tru hơn nhiều.”</p>
+            <strong>Lê Khánh Duy</strong>
+            <span>Quản lý pháp chế, công ty công nghệ</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container faq-wrap">
+        <div class="faq-side">
+          <span class="eyebrow eyebrow-light">Câu hỏi thường gặp</span>
+          <h3>Giải đáp nhanh trước khi khách hàng quyết định đăng ký.</h3>
+          <p>Phần FAQ giúp xử lý các băn khoăn phổ biến nhất khi bán S/MIME: dùng với ứng dụng nào, thời gian cấp phát bao lâu và có cần triển khai cho toàn công ty ngay không.</p>
+          <a class="btn btn-primary" href="#lien-he">Gửi yêu cầu tư vấn</a>
+        </div>
+
+        <div class="faq-list">
+          <details open>
+            <summary>S/MIME khác gì so với SSL website?</summary>
+            <p>SSL bảo vệ kết nối của website, còn S/MIME bảo vệ chính email bằng cách ký số và mã hóa. Hai giải pháp bổ sung cho nhau chứ không thay thế nhau.</p>
+          </details>
+
+          <details>
+            <summary>Doanh nghiệp có cần cài cho tất cả nhân viên không?</summary>
+            <p>Không bắt buộc. Nhiều doanh nghiệp bắt đầu từ các hộp thư quan trọng như lãnh đạo, sales, kế toán, pháp chế hoặc chăm sóc khách hàng trước.</p>
+          </details>
+
+          <details>
+            <summary>S/MIME có dùng được với Outlook và Apple Mail không?</summary>
+            <p>Có. Chuẩn S/MIME được nhiều ứng dụng email phổ biến hỗ trợ, trong đó Outlook, Apple Mail và Thunderbird là những lựa chọn thường gặp.</p>
+          </details>
+
+          <details>
+            <summary>Thời gian cấp phát thường mất bao lâu?</summary>
+            <p>Tùy loại chứng thư và mức độ xác thực. Ở landing page mẫu này mình để mốc an toàn là 1-2 ngày để bạn dễ tinh chỉnh theo nhà cung cấp thật.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="lien-he" class="section cta">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <span class="eyebrow">Sẵn sàng triển khai?</span>
+          <h2>Nhận tư vấn gói S/MIME phù hợp cho doanh nghiệp của bạn.</h2>
+          <p>
+            Điền thông tin để đội ngũ kinh doanh liên hệ khảo sát số lượng email cần triển khai và gợi ý lộ trình phù hợp theo ngân sách.
+            Khối form này hiện là giao diện tĩnh, bạn có thể nối thêm backend hoặc CRM sau.
+          </p>
+        </div>
+
+        <div class="form">
+          <h3>Yêu cầu báo giá</h3>
+          <p>Nhập nhanh thông tin cơ bản để bắt đầu tư vấn.</p>
+          <form class="form-grid">
+            <input class="field" type="text" name="name" placeholder="Họ và tên">
+            <input class="field" type="text" name="company" placeholder="Tên công ty">
+            <input class="field" type="email" name="email" placeholder="Email cần tư vấn">
+            <textarea class="field" name="message" placeholder="Số lượng email cần triển khai hoặc nhu cầu cụ thể"></textarea>
+            <button class="btn btn-primary" type="button">Nhận tư vấn trong ngày</button>
+          </form>
+          <div class="note">Bạn có thể thay nút này thành submit thật, kết nối Google Sheets, CRM hoặc API backend tùy hệ thống của bạn.</div>
+        </div>
+      </div>
+    </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>Landing page HTML S/MIME demo, dùng font Inter và tông màu gần với trang tham chiếu Mắt Bão.</div>
+      <div class="foot-links">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#bang-gia">Bảng giá</a>
+        <a href="#faq">FAQ</a>
+        <a href="#lien-he">Liên hệ</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
